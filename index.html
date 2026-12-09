@@ -1,107 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENG : MODE - طوخ</title>
 <style>
-* { box-sizing:border-box; }
-body { background:#0a0a0a; color:#fff; font-family:'Segoe UI',sans-serif; margin:0; padding:0; }
-.header { background:linear-gradient(135deg,#FFC400,#FF8A00); color:#000; padding:35px 15px 28px; text-align:center; border-radius:0 0 30px 30px; }
-.header h1 { margin:0; font-size:48px; }
-.header p { margin:8px 0 0; font-size:17px; font-weight:600; }
-.emergency { display:flex; gap:10px; padding:15px; }
-.emergency a { flex:1; }
-.emergency button { width:100%; padding:14px 5px; border-radius:16px; border:none; font-weight:bold; font-size:16px; color:#fff; }
-.e1 { background:#e11d48; } .e2 { background:#2563eb; } .e3 { background:#ea580c; }
-.search-box { padding:5px 15px 12px; display:flex; gap:10px; }
-.search-box input { flex:1; padding:22px; border-radius:35px; border:3px solid #FFC400; background:#1a1a1a; color:#fff; font-size:19px; outline:none; height:68px; }
-.voice { width:68px; height:68px; border-radius:50%; background:#FFC400; border:none; font-size:28px; flex-shrink:0; }
-.top-actions { display:flex; gap:10px; padding:0 15px 12px; }
-.top-actions button { flex:1; padding:14px; border-radius:20px; border:2px solid #333; background:#1e1e1e; color:#fff; font-weight:bold; font-size:16px; }
-.top-actions button.active { background:#FFC400; color:#000; }
-.cats { display:flex; gap:12px; overflow-x:auto; padding:8px 15px 10px; }
-.cats button { flex-shrink:0; width:auto; padding:14px 22px; border-radius:30px; background:#1e1e1e; color:#FFC400; border:2px solid #333; font-size:17px; font-weight:bold; min-height:52px; }
-.cats button.active { background:#FFC400; color:#000; }
-.towns { display:flex; gap:12px; padding:0 15px 15px; }
-.towns button { flex:1; padding:16px; border-radius:20px; background:#1e1e1e; color:#fff; border:2px solid #333; font-size:19px; font-weight:bold; }
-.towns button.active { background:#fff; color:#000; }
-.section-title { padding:5px 15px 12px; font-size:22px; font-weight:bold; text-align:right; }
-#list { padding:0 15px 20px; }
-.card { background:#161616; border:1px solid #2a2a2a; border-left:6px solid #FFC400; border-radius:22px; padding:0 0 22px; margin-bottom:18px; text-align:right; overflow:hidden; position:relative; }
-.card img { width:100%; height:180px; object-fit:cover; display:block; }
-.card-body { padding:20px 22px 0; }
-.card h3 { margin:0 0 8px; font-size:26px; }
-.stars { color:#FFC400; font-size:19px; margin-bottom:8px; }
-.status { display:inline-block; background:#22c55e; color:#fff; padding:4px 12px; border-radius:20px; font-size:14px; font-weight:bold; margin-bottom:10px; }
-.card p { margin:0 0 18px; color:#bbb; font-size:18px; }
-.fav-btn { position:absolute; top:12px; left:12px; width:48px; height:48px; border-radius:50%; border:none; background:#000000aa; font-size:24px; }
-.btns { display:flex; gap:12px; }
-.btns a { flex:1; }
-.btns button { width:100%; padding:16px; border-radius:14px; border:none; font-weight:bold; font-size:16px; }
-.wa { background:#25D366; color:#fff; }
-.call { background:#FFC400; color:#000; }
-.map { background:#333; color:#fff; }
-.share { background:#7c3aed; color:#fff; }
-.add-box { background:#1e1e1e; margin:0 15px 25px; padding:26px 20px; border-radius:22px; text-align:center; border:1px dashed #FFC400; }
-.add-box input, .add-box select { width:100%; padding:16px; margin-bottom:12px; border-radius:14px; border:2px solid #333; background:#0a0a0a; color:#fff; font-size:17px; }
-.add-box button { background:#FFC400; color:#000; border:none; padding:16px 28px; border-radius:25px; font-weight:bold; font-size:18px; width:100%; }
-.empty { text-align:center; color:#aaa; padding:30px 10px; font-size:19px; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+body{background:#0a0a0a;color:#fff;padding-bottom:90px}
+.header{text-align:center;padding:22px 15px 8px}
+.logo{font-size:30px;font-weight:900;color:#d4af37}
+.subtitle{color:#d4af37;margin-top:4px;font-size:14px}
+.search{margin:18px 15px;background:#111;border:1.5px solid #d4af37;border-radius:30px;padding:13px 16px;display:flex;gap:8px}
+.search input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:16px}
+.cats{display:flex;gap:10px;padding:0 15px;overflow-x:auto}
+.cat{min-width:90px;background:#161616;border:1.5px solid #d4af37;border-radius:16px;padding:12px 5px;text-align:center;cursor:pointer}
+.cat.active{background:#d4af37;color:#000}
+.cat.active b{color:#000}
+.cat span{font-size:24px;display:block}
+.cat b{color:#e8c96a;font-size:12px}
+.section{padding:20px 15px 8px;color:#e8c96a;font-size:18px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{background:#161616;border:1px solid #333;border-radius:16px;padding:12px;text-align:center;position:relative}
+.card .emoji{font-size:36px}
+.card h3{font-size:15px;margin:7px 0 3px}
+.card p{font-size:12px;color:#bbb;line-height:1.5;min-height:36px}
+.fav{position:absolute;top:8px;left:8px;font-size:20px;cursor:pointer;background:none;border:none}
+.count{font-size:11px;color:#d4af37;margin:5px 0}
+.btn{display:block;background:#1a1a1a;border:1px solid #d4af37;color:#fff;padding:9px;border-radius:20px;text-decoration:none;font-size:13px;margin-top:5px;cursor:pointer}
+.btn-gold{background:#d4af37;color:#000;font-weight:800}
+.add{margin:20px 15px;background:#d4af37;color:#000;text-align:center;padding:14px;border-radius:16px;font-weight:900;display:block;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #d4af37;display:flex;justify-content:space-around;padding:10px 0;z-index:10}
+.nav div{text-align:center;font-size:12px;color:#aaa;cursor:pointer;flex:1}
+.nav .active{color:#d4af37;font-weight:800}
+.page{display:none;padding:0 15px}
+.page.active{display:block}
+.input{width:100%;background:#161616;border:1px solid #444;border-radius:12px;padding:13px;color:#fff;margin-bottom:10px;font-size:15px}
+select.input{appearance:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;z-index:99}
+.modal.open{display:flex}
+.modal-box{background:#161616;width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px;border-top:2px solid #d4af37}
+.shop{border:1px solid #333;border-radius:14px;padding:12px;margin-bottom:10px;text-align:right}
+.shop b{font-size:16px}
+.shop small{color:#bbb;display:block;margin:4px 0}
+.shop a{color:#25D366;text-decoration:none;font-weight:800}
+.empty{text-align:center;padding:25px 10px;color:#bbb;line-height:1.8}
+.close{float:left;background:#333;color:#fff;border:none;padding:6px 12px;border-radius:20px;cursor:pointer}
 </style>
-<div class="header"><h1>ENG:MODE 👑</h1><p>كل خدمات طوخ ومشتهر في مكان واحد</p></div>
-<div class="emergency"><a href="tel:123"><button class="e1">🚑 اسعاف 123</button></a><a href="tel:122"><button class="e2">🚓 شرطة 122</button></a><a href="tel:180"><button class="e3">🔥 مطافي 180</button></a></div>
-<div class="search-box"><input id="search" onkeyup="searchFun()" placeholder="🔍 بتدور على ايه؟"><button class="voice" onclick="voiceSearch()">🎤</button></div>
-<div class="top-actions"><button onclick="showFavs(this)">❤️ المفضل عندي</button><button onclick="nearMe(this)">📍 الأقرب ليا</button><button onclick="shareSite()">📤 شير الموقع</button></div>
-<div class="towns"><button onclick="filterTown('',this)" class="active">الكل 📍</button><button onclick="filterTown('طوخ',this)">طوخ 🏠</button><button onclick="filterTown('مشتهر',this)">مشتهر 🏠</button></div>
-<div class="cats"><button onclick="filterFun('',this)" class="active">الكل ✨</button><button onclick="filterFun('دكتور',this)">دكاترة 🩺</button><button onclick="filterFun('صيدلية',this)">صيدليات 💊</button><button onclick="filterFun('معمل',this)">معامل 🔬</button><button onclick="filterFun('مستشفى',this)">مستشفيات 🏥</button><button onclick="filterFun('سنتر',this)">سناتر 📚</button><button onclick="filterFun('حضانة',this)">حضانات 🏫</button><button onclick="filterFun('مكتب',this)">مكاتب 📁</button><button onclick="filterFun('محامي',this)">محاماة ⚖️</button><button onclick="filterFun('عقارات',this)">عقارات 🏠</button><button onclick="filterFun('مطعم',this)">مطاعم 🍔</button><button onclick="filterFun('كافيه',this)">كافيهات ☕</button><button onclick="filterFun('سوبر',this)">سوبر ماركت 🛒</button><button onclick="filterFun('حلويات',this)">حلويات 🍰</button><button onclick="filterFun('خضار',this)">خضار 🥦</button><button onclick="filterFun('سباك',this)">سباكين 🔧</button><button onclick="filterFun('كهرب',this)">كهربا ⚡</button><button onclick="filterFun('نجار',this)">نجارين 🪵</button><button onclick="filterFun('ميكانيكا',this)">ميكانيكا 🚗</button><button onclick="filterFun('نقاش',this)">نقاشين 🎨</button><button onclick="filterFun('موبايل',this)">موبايلات 📱</button><button onclick="filterFun('ملابس',this)">ملابس 👕</button><button onclick="filterFun('دهب',this)">دهب 💍</button><button onclick="filterFun('وظيفة',this)">وظايف 💼</button><button onclick="filterFun('تاكسي',this)">تاكسي 🛺</button></div>
-<div class="section-title">🔥 كل خدمات طوخ ومشتهر</div>
-<div id="list"><div class="empty">لسه مفيش خدمات مسجلة، سجل أول خدمة من تحت 👇 وهتظهر هنا فورا</div></div>
-<div class="add-box"><h2 style="margin:0 0 15px;">📝 سجل خدمتك من هنا على طول</h2><input id="n_name" placeholder="اسم المحل / الخدمة"><input id="n_job" placeholder="المهنة: مثلا دكتور، مطعم، سباك"><select id="n_area"><option>طوخ</option><option>مشتهر</option></select><input id="n_phone" placeholder="رقم الواتساب: 01xxxxxxxxx"><button onclick="addLocal()">اضف خدمتي الآن +</button><p style="color:#aaa;font-size:14px;margin:12px 0 0;">هتظهر فورا في الموقع، ومن غير فورم</p></div>
+</head>
+<body>
+
+<div class="header"><div style="font-size:26px">👑</div><div class="logo">ENG : MODE</div><div class="subtitle">كل خدمات طوخ في مكان واحد</div></div>
+
+<!-- الصفحة الرئيسية -->
+<div id="page-home" class="page active">
+  <div class="search"><span>🔍</span><input id="searchInput" placeholder="بتدور على ايه؟ سباك، مطعم..." oninput="show()"></div>
+  <div class="cats" id="cats"></div>
+  <div class="section" id="sectionTitle">كل الخدمات</div>
+  <div class="grid" id="grid"></div>
+  <div class="add" onclick="openAdd()">+ عايز تضيف شغلك؟ سجل هنا مجاناً</div>
+</div>
+
+<!-- التصنيفات -->
+<div id="page-cats" class="page">
+  <div class="section">كل التصنيفات</div>
+  <div class="grid" id="catsGrid"></div>
+</div>
+
+<!-- المفضلة -->
+<div id="page-fav" class="page">
+  <div class="section">❤️ المفضلة بتاعتك</div>
+  <div id="favGrid" class="grid"></div>
+  <div id="favEmpty" class="empty">لسه مفيش حاجة في المفضلة<br>دوس على ❤️ جنب أي خدمة وهتتحفظ هنا</div>
+</div>
+
+<!-- حسابي -->
+<div id="page-account" class="page">
+  <div class="section">👤 حسابي</div>
+  <div style="background:#161616;border:1px solid #333;border-radius:16px;padding:16px;line-height:2">
+    <b>ENG : MODE - طوخ</b><br>
+    <span style="color:#bbb">للاستفسار وإضافة شغلك:</span><br>
+    <a href="https://wa.me/201037152965" style="color:#25D366;font-weight:800;text-decoration:none">📞 01037152965 - واتساب</a><br>
+    <span style="color:#bbb">عدد الخدمات: <b style="color:#d4af37" id="totalCount"></b></span><br>
+    <span style="color:#bbb">عدد المسجلين: <b style="color:#d4af37" id="totalShops"></b></span>
+  </div>
+  <div class="add" onclick="openAdd()">+ سجل شغلك مجاناً</div>
+  <div class="btn" onclick="clearFav()" style="text-align:center">مسح المفضلة</div>
+  <p style="color:#888;font-size:12px;text-align:center;margin-top:12px">نسخة 1.0 - صنع في طوخ</p>
+</div>
+
+<div class="nav">
+  <div id="nav-home" class="active" onclick="go('home')">🏠<br>الرئيسية</div>
+  <div id="nav-cats" onclick="go('cats')">⊞<br>التصنيفات</div>
+  <div id="nav-fav" onclick="go('fav')">⭐<br>المفضلة (<span id="favCount">0</span>)</div>
+  <div id="nav-account" onclick="go('account')">👤<br>حسابي</div>
+</div>
+
+<!-- مودال عرض الأرقام -->
+<div class="modal" id="modal"><div class="modal-box">
+  <button class="close" onclick="closeModal()">✕ اقفل</button>
+  <h3 id="modalTitle" style="margin-bottom:12px"></h3>
+  <div id="modalBody"></div>
+</div></div>
+
+<!-- مودال إضافة شغل -->
+<div class="modal" id="addModal"><div class="modal-box">
+  <button class="close" onclick="closeAdd()">✕ اقفل</button>
+  <h3 style="margin-bottom:12px">سجل شغلك مجاناً</h3>
+  <input class="input" id="f-name" placeholder="اسم المحل / اسمك - مثال: مطعم النيل">
+  <select class="input" id="f-service"></select>
+  <input class="input" id="f-phone" placeholder="رقم الموبايل - مثال: 01012345678" inputmode="numeric">
+  <input class="input" id="f-area" placeholder="المنطقة - مثال: طوخ - شارع المحطة">
+  <input class="input" id="f-desc" placeholder="بتعمل ايه؟ مثال: مشويات وتوصيل">
+  <button class="btn btn-gold" onclick="saveShop()">✅ سجلني دلوقتي</button>
+  <p style="font-size:12px;color:#888;text-align:center;margin-top:10px">بعد التسجيل، رقمك هيظهر للناس في الموقع على طول، وكمان هيتبعت لينا على الواتساب للتأكيد</p>
+</div></div>
+
 <script>
-let SHEET_ID = "1b_mwnWJMCQ0x6f40wD3SvFp40jk_Kq4vmoa18BYb0Lg";
-let favs = JSON.parse(localStorage.getItem("eng_favs")||"[]");
-function makeCard(row){
-  let img = row.image || "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800";
-  let mapLink = "https://www.google.com/maps/search/" + encodeURIComponent(row.name + " " + row.area);
-  let isFav = favs.includes(row.name) ? "❤️" : "🤍";
-  return `<div class="card" data-name="${row.name}"><img src="${img}"><button class="fav-btn" onclick="toggleFav('${row.name}',this)">${isFav}</button><div class="card-body"><h3>${row.name}</h3><div class="stars">⭐⭐⭐⭐⭐ 5.0</div><span class="status">● فاتح الآن</span><p>${row.job} • ${row.area}</p><div class="btns"><a href="https://wa.me/${row.phone}"><button class="wa">واتساب 💬</button></a><a href="tel:${row.phone}"><button class="call">اتصال 📞</button></a></div><div class="btns" style="margin-top:12px;"><a href="${mapLink}" target="_blank"><button class="map">📍 الخريطة</button></a><button class="share" onclick="shareOne('${row.name}','${row.phone}')">📤 شير</button></div></div></div>`;
+let cats=[
+ {id:"all",name:"الكل",icon:"🏠"},
+ {id:"صنايعي",name:"صنايعية",icon:"🔧"},
+ {id:"محلات",name:"محلات",icon:"🛍️"},
+ {id:"اكل",name:"أكل",icon:"🍔"},
+ {id:"صحة",name:"صحة",icon:"💊"},
+ {id:"عربيات",name:"عربيات",icon:"🚗"},
+ {id:"بيت",name:"البيت",icon:"🏠"},
+ {id:"تعليم",name:"تعليم",icon:"📚"},
+ {id:"تجميل",name:"تجميل",icon:"💇‍♀️"},
+ {id:"خدمات",name:"خدمات",icon:"⚡"},
+];
+let data=[
+ {name:"سباك",type:"صنايعي",icon:"🚿",desc:"تأسيس وتشطيب - صيانة - تسليك - مواتير"},
+ {name:"كهربائي",type:"صنايعي",icon:"⚡",desc:"تأسيس - تشطيب - صيانة - مراوح ونجف"},
+ {name:"نجار",type:"صنايعي",icon:"🪚",desc:"موبيليا - أبواب - شبابيك - مطابخ"},
+ {name:"نقاش",type:"صنايعي",icon:"🎨",desc:"دهانات - ديكورات - ورق حائط"},
+ {name:"حداد",type:"صنايعي",icon:"🔩",desc:"بوابات - حديد - كريتال - لحام"},
+ {name:"فني تكييف",type:"صنايعي",icon:"❄️",desc:"تركيب - صيانة - شحن فريون"},
+ {name:"فني دش",type:"صنايعي",icon:"📡",desc:"تركيب دش - ظبط إشارة - رسيفر"},
+ {name:"بتاع محارة",type:"صنايعي",icon:"🧱",desc:"محارة - مصيص - جبس بورد"},
+ {name:"بتاع سيراميك",type:"صنايعي",icon:"🧩",desc:"سيراميك - بورسلين - رخام"},
+ {name:"بتاع ألوميتال",type:"صنايعي",icon:"🪟",desc:"شبابيك - أبواب - مطابخ ألوميتال"},
+ {name:"بتاع زجاج",type:"صنايعي",icon:"🪞",desc:"زجاج - مرايات - واجهات"},
+ {name:"مطاعم",type:"اكل",icon:"🍔",desc:"كشري - مشويات - فراخ - بيتزا - كريب"},
+ {name:"فول وطعمية",type:"اكل",icon:"🥙",desc:"فطار - فول - طعمية - جبن"},
+ {name:"كافيهات",type:"اكل",icon:"☕",desc:"قهوة - مشروبات - بلايستيشن"},
+ {name:"حلويات",type:"اكل",icon:"🍰",desc:"جاتوه - تورت - حلويات شرقية"},
+ {name:"مخابز",type:"اكل",icon:"🥖",desc:"عيش بلدي - فينو - مخبوزات"},
+ {name:"سوبر ماركت",type:"محلات",icon:"🛒",desc:"بقالة - منظفات - توصيل"},
+ {name:"محلات ملابس",type:"محلات",icon:"👕",desc:"رجالي - حريمي - أطفال"},
+ {name:"محلات أحذية",type:"محلات",icon:"👟",desc:"أحذية - شنط - كوتشيات"},
+ {name:"محلات موبايلات",type:"محلات",icon:"📱",desc:"بيع - صيانة - اكسسوارات"},
+ {name:"محلات دهب",type:"محلات",icon:"💍",desc:"دهب - فضة - صياغة"},
+ {name:"محلات عطارة",type:"محلات",icon:"🌿",desc:"عطارة - أعشاب - توابل"},
+ {name:"مكتبات",type:"محلات",icon:"📚",desc:"أدوات مدرسية - تصوير - طباعة"},
+ {name:"أجهزة كهربائية",type:"محلات",icon:"📺",desc:"ثلاجات - غسالات - شاشات"},
+ {name:"مفروشات",type:"محلات",icon:"🛋️",desc:"ستائر - سجاد - بطاطين"},
+ {name:"صيدليات",type:"صحة",icon:"💊",desc:"أدوية - مستلزمات - توصيل 24 ساعة"},
+ {name:"دكاترة",type:"صحة",icon:"👨‍⚕️",desc:"باطنة - أطفال - أسنان - عظام - جلدية"},
+ {name:"معامل تحاليل",type:"صحة",icon:"🧪",desc:"تحاليل دم - سكر - شاملة"},
+ {name:"مراكز أشعة",type:"صحة",icon:"🩻",desc:"أشعة - سونار - رنين"},
+ {name:"عيادات أسنان",type:"صحة",icon:"🦷",desc:"حشو - تقويم - زراعة"},
+ {name:"مستشفيات",type:"صحة",icon:"🏥",desc:"طوارئ - عمليات - حضانات"},
+ {name:"ميكانيكي",type:"عربيات",icon:"🔧",desc:"صيانة - عمرة - عفشة - فرامل"},
+ {name:"كهربائي سيارات",type:"عربيات",icon:"🔋",desc:"بطاريات - دينامو - مارش"},
+ {name:"سمكري ودوكو",type:"عربيات",icon:"🚗",desc:"سمكرة - رش - تلميع"},
+ {name:"بتاع كاوتش",type:"عربيات",icon:"🛞",desc:"كاوتش - لحام - ترصيص"},
+ {name:"غسيل سيارات",type:"عربيات",icon:"🧼",desc:"غسيل - تلميع - كار كير"},
+ {name:"قطع غيار",type:"عربيات",icon:"⚙️",desc:"قطع غيار - زيوت - فلاتر"},
+ {name:"تكاتك",type:"عربيات",icon:"🛺",desc:"صيانة تكاتك - قطع غيار"},
+ {name:"نقل عفش",type:"بيت",icon:"🚚",desc:"نقل - فك وتركيب - ونش"},
+ {name:"تنظيف شقق",type:"بيت",icon:"🧹",desc:"تنظيف - تعقيم - غسيل سجاد"},
+ {name:"طوارئ سباكة وكهربا",type:"بيت",icon:"🚨",desc:"طوارئ 24 ساعة"},
+ {name:"مكافحة حشرات",type:"بيت",icon:"🐜",desc:"صراصير - نمل - فار - رش"},
+ {name:"مدرسين",type:"تعليم",icon:"👨‍🏫",desc:"عربي - انجليزي - رياضة - علوم"},
+ {name:"حضانات",type:"تعليم",icon:"👶",desc:"حضانات - تأسيس - تحفيظ قرآن"},
+ {name:"مراكز كورسات",type:"تعليم",icon:"💻",desc:"كمبيوتر - انجليزي - ICDL"},
+ {name:"محفظين قرآن",type:"تعليم",icon:"📖",desc:"تحفيظ قرآن - تجويد"},
+ {name:"كوافيرات حريمي",type:"تجميل",icon:"💇‍♀️",desc:"قص - صبغة - بروتين - ميكب"},
+ {name:"حلاقين رجالي",type:"تجميل",icon:"💈",desc:"حلاقة - استشوار - بشرة"},
+ {name:"صالونات تجميل",type:"تجميل",icon:"💅",desc:"أظافر - حواجب - رموش"},
+ {name:"مكاتب محاماة",type:"خدمات",icon:"⚖️",desc:"محامين - استشارات - عقود"},
+ {name:"مكاتب عقارات",type:"خدمات",icon:"🏘️",desc:"شقق - بيوت - أراضي - إيجار"},
+ {name:"سنترالات",type:"خدمات",icon:"📞",desc:"شحن - فودافون كاش - تحويل"},
+ {name:"مغاسل",type:"خدمات",icon:"👔",desc:"غسيل - مكواة - دراي كلين"},
+ {name:"استوديو تصوير",type:"خدمات",icon:"📸",desc:"تصوير - طباعة - سيشن - أفراح"},
+ {name:"قاعات أفراح",type:"خدمات",icon:"🎉",desc:"قاعات - DJ - تصوير - ديكور"},
+ {name:"مطابع ودعاية",type:"خدمات",icon:"🖨️",desc:"طباعة - يفط - بنرات - كروت"},
+];
+let currentCat="all";
+let favs=JSON.parse(localStorage.getItem('eng_favs')||'[]');
+let shops=JSON.parse(localStorage.getItem('eng_shops')||'[]');
+
+function getShopsFor(service){ return shops.filter(s=>s.service===service); }
+function renderCats(){
+ document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat ${currentCat===c.id?'active':''}" onclick="setCat('${c.id}')"><span>${c.icon}</span><b>${c.name}</b></div>`).join('');
+ document.getElementById('catsGrid').innerHTML=cats.filter(c=>c.id!=='all').map(c=>`<div class="card" onclick="setCat('${c.id}');go('home')"><div class="emoji">${c.icon}</div><h3>${c.name}</h3><p>${data.filter(d=>d.type===c.id).length} خدمة</p><div class="btn btn-gold">افتح التصنيف</div></div>`).join('');
 }
-fetch(`https://opensheet.elk.sh/${SHEET_ID}/1`).then(r => r.json()).then(data => {
-  let real = data.filter(row => row.name);
-  if(real.length == 0) return;
-  let list = document.getElementById("list"); list.innerHTML = "";
-  real.forEach(row => { list.innerHTML += makeCard(row); });
-});
-function addLocal(){
-  let name=document.getElementById("n_name").value, job=document.getElementById("n_job").value, area=document.getElementById("n_area").value, phone=document.getElementById("n_phone").value;
-  if(!name||!job||!phone){ alert("اكتب الاسم والمهنة والرقم"); return; }
-  let list=document.getElementById("list"); if(list.querySelector(".empty")) list.innerHTML="";
-  list.innerHTML += makeCard({name,job,area,phone});
-  alert("تم! خدمتك اتضافت وظهرت فوق ✅");
-  document.getElementById("n_name").value=""; document.getElementById("n_job").value=""; document.getElementById("n_phone").value="";
-  window.scrollTo({top:0,behavior:"smooth"});
+function cardHTML(x){
+ let isFav=favs.includes(x.name);
+ let n=getShopsFor(x.name).length;
+ return `<div class="card">
+  <button class="fav" onclick="toggleFav('${x.name}')">${isFav?'❤️':'🤍'}</button>
+  <div class="emoji">${x.icon}</div><h3>${x.name}</h3><p>${x.desc}</p>
+  <div class="count">${n===0?'لسه مفيش حد مسجل - كن أول واحد':n+' مسجلين ✅'}</div>
+  <button class="btn" onclick="showNumbers('${x.name}')">📞 عرض الأرقام (${n})</button>
+  <button class="btn btn-gold" onclick="openAdd('${x.name}')">أنا ${x.name} - ضيفني</button>
+ </div>`;
 }
-function toggleFav(name,btn){
-  if(favs.includes(name)){ favs=favs.filter(f=>f!==name); btn.innerText="🤍"; } else { favs.push(name); btn.innerText="❤️"; }
-  localStorage.setItem("eng_favs",JSON.stringify(favs));
+function show(){
+ let list=data.filter(x=>currentCat==="all"||x.type===currentCat);
+ let v=document.getElementById('searchInput').value.trim();
+ if(v) list=data.filter(x=>x.name.includes(v)||x.desc.includes(v));
+ document.getElementById('sectionTitle').innerText=currentCat==="all"?"كل الخدمات في طوخ ("+list.length+")":currentCat+" ("+list.length+")";
+ document.getElementById('grid').innerHTML=list.map(cardHTML).join('')||'<div class="empty">مفيش نتيجة، جرب كلمة تانية</div>';
+ document.getElementById('favCount').innerText=favs.length;
+ document.getElementById('totalCount').innerText=data.length;
+ document.getElementById('totalShops').innerText=shops.length;
+ // المفضلة
+ let favList=data.filter(x=>favs.includes(x.name));
+ document.getElementById('favGrid').innerHTML=favList.map(cardHTML).join('');
+ document.getElementById('favEmpty').style.display=favList.length?'none':'block';
 }
-function showFavs(btn){
-  let show = btn.classList.toggle("active");
-  document.querySelectorAll(".card").forEach(c=>{
-    let n=c.getAttribute("data-name");
-    c.style.display = (!show || favs.includes(n)) ? "block" : "none";
-  });
-  if(show) btn.innerText="❤️ المفضل - دوس تاني للكل"; else btn.innerText="❤️ المفضل عندي";
+function setCat(id){currentCat=id;renderCats();show();}
+function toggleFav(name){
+ if(favs.includes(name)) favs=favs.filter(f=>f!==name); else favs.push(name);
+ localStorage.setItem('eng_favs',JSON.stringify(favs)); show();
 }
-function nearMe(btn){
-  let area = prompt("انت في طوخ ولا مشتهر؟ اكتب طوخ أو مشتهر");
-  if(!area) return;
-  document.querySelectorAll(".card").forEach(c=>{ c.style.display=c.innerText.includes(area)?"block":"none"; });
-  alert("جبتلك الأقرب ليك في " + area + " ✅");
+function clearFav(){favs=[];localStorage.setItem('eng_favs','[]');show();alert('تم مسح المفضلة');}
+function go(p){
+ document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+ document.querySelectorAll('.nav div').forEach(e=>e.classList.remove('active'));
+ document.getElementById('page-'+p).classList.add('active');
+ document.getElementById('nav-'+p).classList.add('active');
+ window.scrollTo(0,0);
 }
-function voiceSearch(){
-  let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!Rec){ alert("الموبايل ده مش بيدعم البحث بالصوت، اكتب في البحث"); return; }
-  let r=new Rec(); r.lang="ar-EG"; r.onresult=(e)=>{ document.getElementById("search").value=e.results[0][0].transcript; searchFun(); }; r.start();
+function showNumbers(service){
+ let list=getShopsFor(service);
+ document.getElementById('modalTitle').innerText=service+" في طوخ";
+ if(list.length===0){
+  document.getElementById('modalBody').innerHTML=`<div class="empty">لسه مفيش حد مسجل في ${service} 😔<br>لو انت ${service} سجل وهنخلي الناس توصلك<br><br><button class="btn btn-gold" onclick="closeModal();openAdd('${service}')">أنا ${service} - سجلني أول واحد</button><a class="btn" href="https://wa.me/201037152965?text=عايز ${service} في طوخ">اطلب ${service} على الواتساب</a></div>`;
+ } else {
+  document.getElementById('modalBody').innerHTML=list.map(s=>`<div class="shop"><b>${s.name}</b><small>📍 ${s.area||'طوخ'} - ${s.desc||''}</small><a href="tel:${s.phone}">📞 ${s.phone}</a> | <a href="https://wa.me/2${s.phone.replace(/^0/,'')}">💬 واتساب</a></div>`).join('')+`<button class="btn btn-gold" onclick="closeModal();openAdd('${service}')">+ أنا كمان ${service} - ضيفني</button>`;
+ }
+ document.getElementById('modal').classList.add('open');
 }
-function shareSite(){ let t="موقع ENG:MODE - كل خدمات طوخ ومشتهر في مكان واحد 👑 "; window.open("https://wa.me/?text="+encodeURIComponent(t + location.href)); }
-function shareOne(name,phone){ let t="شوف المحل ده في ENG:MODE: " + name + " - " + phone; window.open("https://wa.me/?text="+encodeURIComponent(t)); }
-function searchFun(){ let v=document.getElementById("search").value.toLowerCase(); document.querySelectorAll(".card").forEach(c=>{ c.style.display=c.innerText.toLowerCase().includes(v)?"block":"none"; }); }
-function filterFun(word,btn){ if(btn){ document.querySelectorAll(".cats button").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); } document.querySelectorAll(".card").forEach(c=>{ c.style.display=word==""||c.innerText.includes(word)?"block":"none"; }); }
-function filterTown(word,btn){ document.querySelectorAll(".towns button").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); document.querySelectorAll(".card").forEach(c=>{ c.style.display=word==""||c.innerText.includes(word)?"block":"none"; }); }
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function openAdd(service){
+ document.getElementById('f-service').innerHTML=data.map(d=>`<option value="${d.name}" ${d.name===service?'selected':''}>${d.name}</option>`).join('');
+ document.getElementById('addModal').classList.add('open');
+}
+function closeAdd(){document.getElementById('addModal').classList.remove('open');}
+function saveShop(){
+ let name=document.getElementById('f-name').value.trim();
+ let service=document.getElementById('f-service').value;
+ let phone=document.getElementById('f-phone').value.trim();
+ let area=document.getElementById('f-area').value.trim();
+ let desc=document.getElementById('f-desc').value.trim();
+ if(!name||!phone){alert('اكتب اسمك ورقمك عشان نسجلك');return;}
+ if(phone.length<10){alert('الرقم مش مظبوط، اكتبه 11 رقم زي 010...');return;}
+ shops.push({name,service,phone,area,desc});
+ localStorage.setItem('eng_shops',JSON.stringify(shops));
+ closeAdd(); show();
+ alert('تم ✅ '+name+' اتسجل في '+service+'، والناس هتشوف رقمك دلوقتي');
+ window.open('https://wa.me/201037152965?text='+encodeURIComponent('تسجيل جديد: '+name+' - '+service+' - '+phone+' - '+area+' - '+desc),'_blank');
+}
+renderCats(); show();
 </script>
+</body>
+</html>
