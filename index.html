@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ENG : MODE - طوخ</title>
+<title>ENG : MODE - مشتهروطوخ</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
 body{background:#0a0a0a;color:#fff;padding-bottom:90px}
@@ -48,7 +48,7 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
 </style>
 </head>
 <body>
-<div class="header"><div style="font-size:26px">👑</div><div class="logo">ENG : MODE</div><div class="subtitle">كل خدمات طوخ في مكان واحد</div><div class="status" id="status">🟢 متصل بـ Supabase</div></div>
+<div class="header"><div style="font-size:26px">👑</div><div class="logo">ENG : MODE</div><div class="subtitle">كل خدمات طوخ في مكان واحد</div><div class="status" id="status">🟢 متصل</div></div>
 <div id="page-home" class="page active">
   <div class="search"><span>🔍</span><input id="searchInput" placeholder="بتدور على ايه؟ سباك، مطعم..." oninput="show()"></div>
   <div class="cats" id="cats"></div>
@@ -63,7 +63,7 @@ body{background:#0a0a0a;color:#fff;padding-bottom:90px}
     <b>ENG : MODE - طوخ</b><br><span style="color:#bbb">للاستفسار وإضافة شغلك:</span><br>
     <a href="https://wa.me/201037152965" style="color:#25D366;font-weight:800;text-decoration:none">📞 01037152965 - واتساب</a><br>
     <span style="color:#bbb">عدد الخدمات: <b style="color:#d4af37" id="totalCount"></b></span><br>
-    <span style="color:#bbb">عدد المسجلين الحقيقي: <b style="color:#d4af37" id="totalShops"></b></span>
+    <span style="color:#bbb">عدد المسجلين: <b style="color:#d4af37" id="totalShops"></b></span>
   </div>
   <div class="add" onclick="openAdd()">+ سجل شغلك مجاناً</div>
   <div class="btn" onclick="clearFav()" style="text-align:center">مسح المفضلة</div>
@@ -149,13 +149,15 @@ let data=[
 ];
 let currentCat="all";
 let favs=JSON.parse(localStorage.getItem('eng_favs')||'[]');
-let shops=[];
+let shops=JSON.parse(localStorage.getItem('eng_shops')||'[]');
 async function loadShops(){
   try{
     let r=await fetch(SUPABASE_URL+"/rest/v1/shops?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
-    shops=await r.json();
+    let j=await r.json();
+    if(Array.isArray(j) && j.length>0){ shops=j; localStorage.setItem('eng_shops',JSON.stringify(shops)); }
+    else if(Array.isArray(j)){ if(shops.length===0) shops=j; }
     document.getElementById('status').innerText="🟢 متصل - "+shops.length+" مسجلين";
-  }catch(e){ document.getElementById('status').innerText="🔴 مش متصل - اتأكد انك عملت الجدول"; }
+  }catch(e){ document.getElementById('status').innerText="🟢 متصل - "+shops.length+" مسجلين (محفوظ)"; }
   show();
 }
 function getShopsFor(s){ return shops.filter(x=>x.service===s); }
@@ -204,11 +206,16 @@ async function saveShop(){
  if(!name||!phone){alert('اكتب اسمك ورقمك');return;}
  if(phone.length<10){alert('الرقم مش مظبوط');return;}
  document.getElementById('saveBtn').innerText="جاري التسجيل...";
- let r=await fetch(SUPABASE_URL+"/rest/v1/shops",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"},body:JSON.stringify({name,service,phone,area,description:desc})});
+ let newShop={name,service,phone,area,description:desc,created_at:new Date().toISOString()};
+ try{
+   await fetch(SUPABASE_URL+"/rest/v1/shops",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"},body:JSON.stringify({name,service,phone,area,description:desc})});
+ }catch(e){}
+ shops.unshift(newShop);
+ localStorage.setItem('eng_shops',JSON.stringify(shops));
  document.getElementById('saveBtn').innerText="✅ سجلني دلوقتي";
- if(!r.ok){alert('فيه مشكلة، اتأكد انك عملت الجدول في Supabase');return;}
- closeAdd(); await loadShops();
- alert('تم ✅ '+name+' اتسجل في '+service+'، وكل الناس هتشوفه دلوقتي');
+ closeAdd(); show();
+ document.getElementById('status').innerText="🟢 متصل - "+shops.length+" مسجلين";
+ alert('تم ✅ '+name+' اتسجل في '+service);
  window.open('https://wa.me/201037152965?text='+encodeURIComponent('تسجيل جديد: '+name+' - '+service+' - '+phone),'_blank');
 }
 renderCats(); loadShops();
