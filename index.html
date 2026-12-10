@@ -6,114 +6,28 @@
 <title>كل الناس شايفاهم - طوخ</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#000;color:#fff;font-family:Arial}
+body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:80px}
 .top{padding:15px;text-align:center}
 .top h1{color:#FFD700;margin:0;font-size:26px}
 .top p{color:#ccc;margin:5px 0 0}
-#status{text-align:center;font-size:14px;color:#FFD700;padding:5px}
-.cats{display:flex;gap:10px;padding:10px;overflow-x:auto}
-.cats button{border:2px solid #FFD700;background:#111;color:#fff;padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
+#status{text-align:center;font-size:16px;color:#FFD700;padding:5px}
+.cats{display:flex;gap:10px;padding:10px;overflow-x:auto;flex-direction:row-reverse}
+.cats button{border:2px solid #FFD700;background:#000;color:#fff;padding:12px 18px;border-radius:15px;white-space:nowrap;cursor:pointer;font-size:17px}
 .cats button.active{background:#FFD700;color:#000;font-weight:bold}
 .list{padding:10px}
-.card{background:#111;border:1px solid #333;border-radius:12px;padding:12px;margin-bottom:12px}
-.card .emoji{font-size:55px;text-align:center}
-.card h2{margin:10px 0;font-size:20px}
-.card p{color:#ccc;margin:5px 0}
-.btn{display:block;width:100%;text-align:center;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px}
-.btn-call{background:#111;color:#fff;border:1px solid #555}
-.btn-wa{background:#FFD700;color:#000}
-.add-btn{background:#FFD700;color:#000;border:0;padding:14px;width:100%;border-radius:10px;font-weight:bold;font-size:17px;margin:10px 0;cursor:pointer}
-.form{background:#111;padding:12px;border-radius:12px;margin:10px;display:none}
-.form input,.form select,.form textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #333;background:#000;color:#fff}
-.form button{background:#FFD700;border:0;padding:12px;width:100%;border-radius:8px;font-weight:bold;font-size:16px}
-</style>
-</head>
-<body>
-<div class="top">
-<h1>كل الناس شايفاهم - طوخ</h1>
-<p>كل الصنايعية والعمال في طوخ في مكان واحد</p>
-</div>
-<div id="status">جارٍ التحميل...</div>
-<div class="cats" id="cats">
-<button class="active" onclick="filterCat('الكل',this)">الكل</button>
-<button onclick="filterCat('سباك',this)">🚰 سباك</button>
-<button onclick="filterCat('كهربائي',this)">⚡ كهربائي</button>
-<button onclick="filterCat('نجار',this)">🪵 نجار</button>
-<button onclick="filterCat('نقاش',this)">🎨 نقاش</button>
-<button onclick="filterCat('حداد',this)">🔨 حداد</button>
-<button onclick="filterCat('ميكانيكي',this)">🔧 ميكانيكي</button>
-<button onclick="filterCat('مبلط',this)">🧱 مبلط</button>
-<button onclick="filterCat('أخرى',this)">👷 أخرى</button>
-</div>
-<div class="list" id="list"></div>
-<div style="padding:0 10px">
-<button class="add-btn" onclick="document.getElementById('form').style.display='block'">+ أضف صنايعي جديد</button>
-</div>
-<div class="form" id="form">
-<input id="name" placeholder="اسم الصنايعي">
-<select id="category">
-<option>سباك</option><option>كهربائي</option><option>نجار</option><option>نقاش</option><option>حداد</option><option>ميكانيكي</option><option>مبلط</option><option>أخرى</option>
-</select>
-<input id="area" placeholder="المنطقة - مثال: طوخ">
-<input id="phone" placeholder="رقم التليفون">
-<textarea id="description" placeholder="وصف شغله..."></textarea>
-<button onclick="addWorker()">انشر دلوقتي ✅</button>
-</div>
-
-<script>
-const SUPABASE_URL = "PUT_YOUR_URL_HERE";
-const SUPABASE_KEY = "PUT_YOUR_KEY_HERE";
-let allWorkers = [];
-let currentCat = 'الكل';
-
-const emojis = {'سباك':'🚰','كهربائي':'⚡','نجار':'🪵','نقاش':'🎨','حداد':'🔨','ميكانيكي':'🔧','مبلط':'🧱','أخرى':'👷'};
-
-async function loadAll(){
-  try{
-    let r = await fetch(SUPABASE_URL + "/rest/v1/workers?select=*&order=id.desc", {headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}});
-    allWorkers = await r.json();
-    document.getElementById('status').innerText = "عندنا " + allWorkers.length + " صنايعي";
-    showWorkers();
-  }catch(e){
-    document.getElementById('status').innerText = "في مشكلة في الاتصال، جرب تاني";
-  }
-}
-function showWorkers(){
-  let list = document.getElementById('list');
-  let filtered = currentCat==='الكل' ? allWorkers : allWorkers.filter(w=>w.category===currentCat);
-  if(filtered.length===0){ list.innerHTML="<p style='text-align:center;color:#ccc'>مفيش حد لسه في القسم ده، كن أول واحد!</p>"; return; }
-  list.innerHTML = filtered.map(w=>`
-    <div class="card">
-      <div class="emoji">${emojis[w.category]||'👷'}</div>
-      <h2>${w.name||''}</h2>
-      <p>📍 ${w.area||'طوخ'} - ${w.category||''}</p>
-      <p>${w.description||''}</p>
-      <a class="btn btn-call" href="tel:${w.phone||''}">📞 اتصل بيه</a>
-      <a class="btn btn-wa" href="https://wa.me/2${(w.phone||'').replace(/^0/,'')}">💬 واتساب</a>
-    </div>`).join('');
-}
-function filterCat(cat,btn){
-  currentCat=cat;
-  document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  showWorkers();
-}
-async function addWorker(){
-  let name=document.getElementById('name').value.trim();
-  let category=document.getElementById('category').value;
-  let area=document.getElementById('area').value.trim();
-  let phone=document.getElementById('phone').value.trim();
-  let description=document.getElementById('description').value.trim();
-  if(!name || !phone){ alert("اكتب الاسم والتليفون"); return; }
-  let r = await fetch(SUPABASE_URL + "/rest/v1/workers", {
-    method:"POST",
-    headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"},
-    body: JSON.stringify({name,category,area,phone,description})
-  });
-  if(r.ok){ alert("اتنشر ✅"); document.getElementById('form').style.display='none'; loadAll(); }
-  else { alert("في مشكلة، اتأكد ان الجدول مفتوح في Supabase"); }
-}
-loadAll();
-</script>
-</body>
-</html>
+.card{background:#0d0d0d;border:1px solid #333;border-radius:18px;padding:16px;margin-bottom:14px;text-align:center}
+.card .emoji{font-size:60px}
+.card h2{margin:12px 0 6px;font-size:24px}
+.card p{color:#ccc;margin:6px 0;font-size:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:14px;text-decoration:none;font-weight:bold;margin-top:10px;font-size:18px;border:2px solid #FFD700}
+.btn-call{background:#000;color:#fff}
+.btn-wa{background:#FFD700;color:#000;border-color:#FFD700}
+.btn-del{background:#ff3b30;color:#fff;border-color:#FFD700}
+.add-big{background:#FFD700;color:#000;border:0;padding:18px;width:calc(100% - 20px);margin:10px;border-radius:16px;font-weight:bold;font-size:20px;cursor:pointer;display:block}
+.form{background:#111;padding:14px;border-radius:14px;margin:10px;display:none}
+.form input,.form select,.form textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font-size:16px}
+.form button{background:#FFD700;border:0;padding:14px;width:100%;border-radius:10px;font-weight:bold;font-size:18px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:2px solid #FFD700;display:flex;justify-content:space-around;padding:10px 0}
+.bottom div{text-align:center;color:#888;cursor:pointer}
+.bottom div.active{color:#FFD700}
+.bottom span{font-size:22px}
