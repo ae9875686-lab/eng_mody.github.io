@@ -3,31 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>كل الناس شايفاهم - طوخ</title>
+<title>ENG MODE</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:80px}
-.top{padding:15px;text-align:center}
-.top h1{color:#FFD700;margin:0;font-size:26px}
-.top p{color:#ccc;margin:5px 0 0}
-#status{text-align:center;font-size:16px;color:#FFD700;padding:5px}
-.cats{display:flex;gap:10px;padding:10px;overflow-x:auto;flex-direction:row-reverse}
-.cats button{border:2px solid #FFD700;background:#000;color:#fff;padding:12px 18px;border-radius:15px;white-space:nowrap;cursor:pointer;font-size:17px}
-.cats button.active{background:#FFD700;color:#000;font-weight:bold}
-.list{padding:10px}
-.card{background:#0d0d0d;border:1px solid #333;border-radius:18px;padding:16px;margin-bottom:14px;text-align:center}
-.card .emoji{font-size:60px}
-.card h2{margin:12px 0 6px;font-size:24px}
-.card p{color:#ccc;margin:6px 0;font-size:16px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:14px;text-decoration:none;font-weight:bold;margin-top:10px;font-size:18px;border:2px solid #FFD700}
-.btn-call{background:#000;color:#fff}
-.btn-wa{background:#FFD700;color:#000;border-color:#FFD700}
-.btn-del{background:#ff3b30;color:#fff;border-color:#FFD700}
-.add-big{background:#FFD700;color:#000;border:0;padding:18px;width:calc(100% - 20px);margin:10px;border-radius:16px;font-weight:bold;font-size:20px;cursor:pointer;display:block}
-.form{background:#111;padding:14px;border-radius:14px;margin:10px;display:none}
-.form input,.form select,.form textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font-size:16px}
-.form button{background:#FFD700;border:0;padding:14px;width:100%;border-radius:10px;font-weight:bold;font-size:18px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:2px solid #FFD700;display:flex;justify-content:space-around;padding:10px 0}
-.bottom div{text-align:center;color:#888;cursor:pointer}
-.bottom div.active{color:#FFD700}
-.bottom span{font-size:22px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+body{background:#0a0a0a;color:#fff;padding-bottom:95px;direction:rtl;text-align:right}
+.header{text-align:center;padding:22px 15px 8px}
+.logo{font-size:32px;font-weight:900;color:#FFD700}
+.subtitle{color:#FFD700;font-size:14px}
+.status{font-size:13px;text-align:center;margin:8px;padding:10px;background:#111;border-radius:10px}
+.search{margin:18px 15px;background:#111;border:1.5px solid #FFD700;border-radius:30px;padding:13px 16px;display:flex;gap:8px;align-items:center}
+.search input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:16px}
+.cats{display:flex;gap:10px;padding:12px 15px;overflow-x:auto}
+.cat{min-width:90px;background:#161616;border:1.5px solid #FFD700;border-radius:16px;padding:12px 5px;text-align:center;cursor:pointer}
+.cat.active{background:#FFD700;color:#000}
+.cat.active b{color:#000}
+.cat span{font-size:24px;display:block}
+.cat b{color:#FFE97A;font-size:12px}
+.section{padding:20px 15px 8px;color:#FFE97A;font-size:18px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{background:#161616;border:1px solid #333;border-radius:16px;padding:12px;text-align:center}
+.card .emoji{font-size:36px}
+.card h3{font-size:15px;margin:7px 0 3px}
+.card p{font-size:12px;color:#bbb;line-height:1.6}
+.btn{display:block;background:#1a1a1a;border:1px solid #FFD700;color:#fff;padding:9px;border-radius:20px;text-decoration:none;font-size:13px;margin-top:5px;cursor:pointer;text-align:center}
+.btn-gold{background:#FFD700;color:#000;font-weight:800}
+.add{margin:20px 15px;background:#FFD700;color:#000;text-align:center;padding:14px;border-radius:16px;font-weight:900;display:block;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #FFD700;display:flex;justify-content:space-around;padding:10px 0}
+.nav div{text-align:center;font-size:12px;color:#aaa;cursor:pointer;flex:1}
+.nav .active{color:#FFD700;font-weight:800}
+.page{display:none;padding:0 15px}
+.page.active{display:block}
+.input{width:100%;background:#161616;border:1px solid #444;border-radius:12px;padding:13px;color:#fff;margin-bottom:10px;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;z-index:99}
+.modal.open{display:flex}
+.modal-box{background:#161616;width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px;border-top:2px solid #FFD700}
+.empty{text-align:center;padding:25px 10px;color:#bbb;line-height:1.8}
+.close{float:left;background:#333;color:#fff;border:none;padding:6px 12px;border-radius:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<div style="background:#FFD700;color:#000;text-align:center;padding:8px;font-weight:900">🔧 ENG MODE</div>
+<div class="header"><div style="font-size:34px">🔧</div><div class="logo">ENG MODE</div><div class="subtitle">صنايعية ومطاعم طوخ - الكل يضيف والكل يشوف</div><div class="status" id="status">⏳ جاري التحميل من النت...</div></div>
+<div id="page-home" class="page active">
+  <div class="search"><span>🔍</span><input id="searchInput" placeholder="دور..." oninput="show()"></div>
+  <div class="cats" id="cats"></div>
+  <div class="section" id="sectionTitle">الكل</div>
+  <div id="medGrid" class="grid"></div>
+  <div id="medEmpty" class="empty">مفيش حاجة على النت لسه<br>ضيف أول واحد، وهيظهر لكل الناس</div>
+  <div class="add" onclick="openAdd()">+ ضيف - هيظهر لكل الناس</div>
+  <button class="btn" onclick="loadAll()">🔄 حدث - جيب الجديد من النت</button>
+</div>
+<div class="nav"><div id="nav-home" class="active" onclick="go('home')">🏠<br>الرئيسية</div><div onclick="openAdd()">➕<br>ضيف</div></div>
+<div class="modal" id="addModal"><div class="modal-box"><button class="close" onclick="closeAdd()">✕ اقفل</button><h3>ضيف - هيظهر لكل الناس</h3>
+<input class="input" id="f-name" placeholder="الاسم - مثال: أحمد السباك / مطعم كذا">
+<select class="input" id="f-cat"><option value="سباك">سباك 🚿</option><option value="كهربائي">كهربائي ⚡</option><option value="نجار">نجار 🪵</option><option value="نقاش">نقاش 🎨</option><option value="مطاعم">مطاعم 🍔</option><option value="حداد">حداد 🔨</option><option value="تكييف">تكييف ❄️</option><option value="محارة">محارة 🧱</option></select>
+<input class="input" id="f-phone" placeholder="رقم التليفون" inputmode="numeric">
+<input class="input" id="f-area" placeholder="المنطقة - طوخ">
+<input class="input" id="f-desc" placeholder="بيعمل ايه؟">
+<button class="btn btn-gold" id="saveBtn" onclick="saveMed()">✅ انشر لكل الناس</button>
+<div id="saveMsg" style="margin-top:10px;text-align:center;color:#FFD700"></div>
+</div></div>
+<script>
+const SUPABASE_URL = "https://bbdqwwjndvlgborssewf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_mIj7uRMoZGXlHmz8OhBsHg_sBuOKJdj";
+let cats=[{id:"all",name:"الكل",icon:"🔧"},{id:"سباك",name:"سباك",icon:"🚿"},{id:"كهربائي",name:"كهربائي",icon:"⚡"},{id:"نجار",name:"نجار",icon:"🪵"},{id:"نقاش",name:"نقاش",icon:"🎨"},{id:"مطاعم",name:"مطاعم",icon:"🍔"},{id:"حداد",name:"حداد",icon:"🔨"},{id:"تكييف",name:"تكييف",icon:"❄️"}];
+let currentCat="all";
+let meds=[];
+async function loadAll(){
+  document.getElementById('status').innerText="⏳ جاري التحميل من النت...";
+  try{
+    let r=await fetch(SUPABASE_URL+"/rest/v1/workers?select=*&order=created_at.desc",{headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
+    let j=await r.json();
+    if(!Array.isArray(j)){ document.getElementById('status').innerText="❌ غلط في الجدول - الجدول مش موجود في Supabase - اعمل الجدول الأول"; meds=[]; show(); return; }
+    meds=j;
+    document.getElementById('status').innerText="✅ متصل بالنت - فيه "+meds.length+" واحد على النت - كل الناس شايفاهم";
+  }catch(e){
+    document.getElementById('status').innerText="❌ مش عارف أوصل للنت - اتأكد ان النت شغال وان الجدول موجود";
+    meds=[];
+  }
+  show();
+}
+function renderCats(){ document.getElementById('cats').innerHTML=cats.map(c=>`<div class="cat ${currentCat===c.id?'active':''}" onclick="setCat('${c.id}')"><span>${c.icon}</span><b>${c.name}</b></div>`).join(''); }
+function show(){
+  let v=(document.getElementById('searchInput').value||'').trim();
+  let list=[...meds];
+  if(currentCat!=="all") list=list.filter(m=>m.category===currentCat);
+  if(v) list=list.filter(m=>(m.name||'').includes(v)||(m.category||'').includes(v));
+  document.getElementById('sectionTitle').innerText="الكل ("+list.length+") - من النت - كل الناس شايفاهم";
+  document.getElementById('medGrid').innerHTML=list.map(m=>`<div class="card"><div class="emoji">${cats.find(c=>c.id===m.category)?.icon||'🔧'}</div><h3>${m.name}</h3><p>${m.category} - 📍 ${m.area||'طوخ'}<br>${m.description||''}</p><a class="btn" href="tel:${m.phone}">📞 ${m.phone}</a><a class="btn btn-gold" href="https://wa.me/2${(m.phone||'').replace(/^0/,'')}">💬 واتساب</a><button class="btn" style="background:#ff3b30" onclick="deleteMed(${m.id})">🗑️ امسح من النت</button></div>`).join('');
+  document.getElementById('medEmpty').style.display=list.length?'none':'block';
+}
+function setCat(id){currentCat=id;renderCats();show();}
+function go(p){ document.querySelectorAll('.page').forEach(e=>e.classList.remove('active')); document.getElementById('page-'+p).classList.add('active'); }
+function openAdd(){ document.getElementById('addModal').classList.add('open'); }
+function closeAdd(){document.getElementById('addModal').classList.remove('open');}
+async function saveMed(){
+  let name=document.getElementById('f-name').value.trim();
+  let category=document.getElementById('f-cat').value;
+  let phone=document.getElementById('f-phone').value.trim();
+  let area=document.getElementById('f-area').value.trim();
+  let description=document.getElementById('f-desc').value.trim();
+  if(!name||!phone){alert('اكتب الاسم والرقم');return;}
+  document.getElementById('saveBtn').innerText="جاري النشر على النت...";
+  document.getElementById('saveMsg').innerText="بحاول أحفظ في النت...";
+  try{
+    let r=await fetch(SUPABASE_URL+"/rest/v1/workers",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=representation"},body:JSON.stringify({name,category,phone,area,description,is_emergency:false})});
+    let j=await r.json();
+    if(r.ok){
+      document.getElementById('saveMsg').innerText="✅ اتحفظ في النت - كل الناس هتشوفه دلوقتي";
+      closeAdd();
+      await loadAll();
+      alert('تم ✅ '+name+' اتحفظ في النت - افتح من أي تليفون تاني هتلاقيه');
+    } else {
+      document.getElementById('saveMsg').innerText="❌ فشل الحفظ - الجدول مش موجود - اعمل الجدول في Supabase الأول";
+      alert('❌ متحفظش في النت - لازم تعمل جدول workers في Supabase الأول');
+    }
+  }catch(e){
+    document.getElementById('saveMsg').innerText="❌ فشل - النت مش شغال أو الجدول مش موجود";
+    alert('❌ متحفظش - اتأكد من النت والجدول');
+  }
+  document.getElementById('saveBtn').innerText="✅ انشر لكل الناس";
+}
+async function deleteMed(id){
+  if(!confirm('تمسح من النت؟ كل الناس مش هتشوفه')) return;
+  await fetch(SUPABASE_URL+"/rest/v1/workers?id=eq."+id,{method:"DELETE",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
+  loadAll();
+}
+renderCats(); loadAll();
+</script>
+</body>
+</html>
